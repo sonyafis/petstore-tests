@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.petstore.PetStoreTest" tests="6" skipped="0" failures="1" errors="0" timestamp="2025-09-05T19:06:34" hostname="HUAWEI_SONYA" time="8.324">
+  <properties/>
+  <testcase name="create pet test()" classname="com.petstore.PetStoreTest" time="3.381"/>
+  <testcase name="get pet by id test()" classname="com.petstore.PetStoreTest" time="0.721"/>
+  <testcase name="find pets by status test()" classname="com.petstore.PetStoreTest" time="2.063"/>
+  <testcase name="update pet test()" classname="com.petstore.PetStoreTest" time="0.713"/>
+  <testcase name="delete pet test()" classname="com.petstore.PetStoreTest" time="0.704"/>
+  <testcase name="get non-existent pet should return 404()" classname="com.petstore.PetStoreTest" time="0.733">
+    <failure message="org.opentest4j.AssertionFailedError: Response should indicate that pet was not found ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Response should indicate that pet was not found ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at app//org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at app//org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at app//com.petstore.PetStoreTest$get non-existent pet should return 404$1.invokeSuspend(PetStoreTest.kt:221)
+	at app//kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at app//kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at app//kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at app//kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at app//kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at app//kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source)
+	at app//kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at app//kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source)
+	at app//com.petstore.PetStoreTest.get non-existent pet should return 404(PetStoreTest.kt:213)
+	at java.base@17.0.16/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base@17.0.16/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base@17.0.16/java.util.ArrayList.forEach(ArrayList.java:1511)
+</failure>
+  </testcase>
+  <system-out><![CDATA[22:06:36.230 [Test worker @coroutine#3] INFO io.ktor.client.HttpClient -- REQUEST: https://petstore.swagger.io/v2/pet
+METHOD: HttpMethod(value=POST)
+COMMON HEADERS
+-> Accept: application/json
+-> Accept-Charset: UTF-8
+CONTENT HEADERS
+-> Content-Length: 181
+-> Content-Type: application/json
+22:06:37.751 [Test worker @coroutine#3] INFO io.ktor.client.HttpClient -- RESPONSE: 200 OK
+METHOD: HttpMethod(value=POST)
+FROM: https://petstore.swagger.io/v2/pet
+COMMON HEADERS
+-> Access-Control-Allow-Headers: Content-Type, api_key, Authorization
+-> Access-Control-Allow-Methods: GET, POST, DELETE, PUT
+-> Access-Control-Allow-Origin: *
+-> Connection: keep-alive
+-> Content-Type: application/json
+-> Date: Fri, 05 Sep 2025 19:06:37 GMT
+-> Server: Jetty(9.2.9.v20150224)
+-> Transfer-Encoding: chunked
+Create pet response status: 200 OK
+22:06:38.004 [Test worker @coroutine#19] INFO io.ktor.client.HttpClient -- REQUEST: https://petstore.swagger.io/v2/pet/9223372036854775807
+METHOD: HttpMethod(value=GET)
+COMMON HEADERS
+-> Accept: application/json
+-> Accept-Charset: UTF-8
+CONTENT HEADERS
+-> Content-Length: 0
+22:06:38.704 [Test worker @coroutine#19] INFO io.ktor.client.HttpClient -- RESPONSE: 200 OK
+METHOD: HttpMethod(value=GET)
+FROM: https://petstore.swagger.io/v2/pet/9223372036854775807
+COMMON HEADERS
+-> Access-Control-Allow-Headers: Content-Type, api_key, Authorization
+-> Access-Control-Allow-Methods: GET, POST, DELETE, PUT
+-> Access-Control-Allow-Origin: *
+-> Connection: keep-alive
+-> Content-Type: application/json
+-> Date: Fri, 05 Sep 2025 19:06:38 GMT
+-> Server: Jetty(9.2.9.v20150224)
+-> Transfer-Encoding: chunked
+Get pet response status: 200 OK
+22:06:38.725 [Test worker @coroutine#33] INFO io.ktor.client.HttpClient -- REQUEST: https://petstore.swagger.io/v2/pet/findByStatus?status=available
+METHOD: HttpMethod(value=GET)
+COMMON HEADERS
+-> Accept: application/json
+-> Accept-Charset: UTF-8
+CONTENT HEADERS
+-> Content-Length: 0
+22:06:39.602 [Test worker @coroutine#33] INFO io.ktor.client.HttpClient -- RESPONSE: 200 OK
+METHOD: HttpMethod(value=GET)
+FROM: https://petstore.swagger.io/v2/pet/findByStatus?status=available
+COMMON HEADERS
+-> Access-Control-Allow-Headers: Content-Type, api_key, Authorization
+-> Access-Control-Allow-Methods: GET, POST, DELETE, PUT
+-> Access-Control-Allow-Origin: *
+-> Connection: keep-alive
+-> Content-Type: application/json
+-> Date: Fri, 05 Sep 2025 19:06:39 GMT
+-> Server: Jetty(9.2.9.v20150224)
+-> Transfer-Encoding: chunked
+Find by status 'available' response: 200 OK
+Response body: [{"id":9223372036854764773,"name":"string","photoUrls":["string"],"tags":[],"status":"available"},{"id":9223372036854764777,"category":{"id":0,"name":"string"},"name":"fish","photoUrls":["string"],"tags":[{"id":0,"name":"string"}],"status":"available"},{"id":9223372036854764782,"category":{"id":0,"name":"string"},"name":"fish","photoUrls":["string"],"tags":[{"id":0,"name":"string"}],"status":"available"},{"id":1245,"category":{"id":1245,"name":"xyz"},"name":"xyz","photoUrls":["test"],"tags":[],"...
+Failed to parse response: Instantiation of [simple type, class com.petstore.models.Pet$Category] value failed for JSON property name due to missing (therefore NULL) value for creator parameter name which is a non-nullable type
+ at [Source: (StringReader); line: 1, column: 21765] (through reference chain: java.util.ArrayList[149]->com.petstore.models.Pet["category"]->com.petstore.models.Pet$Category["name"])
+22:06:39.861 [Test worker @coroutine#33] INFO io.ktor.client.HttpClient -- REQUEST: https://petstore.swagger.io/v2/pet/findByStatus?status=pending
+METHOD: HttpMethod(value=GET)
+COMMON HEADERS
+-> Accept: application/json
+-> Accept-Charset: UTF-8
+CONTENT HEADERS
+-> Content-Length: 0
+22:06:40.738 [Test worker @coroutine#33] INFO io.ktor.client.HttpClient -- RESPONSE: 200 OK
+METHOD: HttpMethod(value=GET)
+FROM: https://petstore.swagger.io/v2/pet/findByStatus?status=pending
+COMMON HEADERS
+-> Access-Control-Allow-Headers: Content-Type, api_key, Authorization
+-> Access-Control-Allow-Methods: GET, POST, DELETE, PUT
+-> Access-Control-Allow-Origin: *
+-> Connection: keep-alive
+-> Content-Type: application/json
+-> Date: Fri, 05 Sep 2025 19:06:40 GMT
+-> Server: Jetty(9.2.9.v20150224)
+-> Transfer-Encoding: chunked
+Find by status 'pending' response: 200 OK
+Response body: [{"id":4,"name":"Garry","photoUrls":[],"tags":[],"status":"pending"},{"id":53365508,"category":{"id":-61031901,"name":"fish"},"name":"Nemo","photoUrls":["exercitation laboris","data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMSEhUTExIVFRUXFRcXFxgXGBgdFxgXFxkXFhgXFxcYHSggGB4nHRcXIjEhJSktLi4uFx8zODMtNyguLisBCgoKDg0OGxAQGy0lHyUtLS8tLS0tLy0tNS0yLS0tLy4tLS0tLSstLS8tLS8tLS0tNS0tLS0vLS0tLS0tLS0tLf/AABEIAMIBAwMBIgACEQEDEQH/xAAcAAEAAQUBAQAAAAAAAAAAAAAABAIDBQYHAQj/xABCEAACAQIDBQUDCgUCBgMAAAAB...
+Found 36 pets with status 'pending'
+After filtering, 36 valid pets
+22:06:40.790 [Test worker @coroutine#60] INFO io.ktor.client.HttpClient -- REQUEST: https://petstore.swagger.io/v2/pet
+METHOD: HttpMethod(value=PUT)
+COMMON HEADERS
+-> Accept: application/json
+-> Accept-Charset: UTF-8
+CONTENT HEADERS
+-> Content-Length: 194
+-> Content-Type: application/json
+22:06:41.485 [Test worker @coroutine#60] INFO io.ktor.client.HttpClient -- RESPONSE: 200 OK
+METHOD: HttpMethod(value=PUT)
+FROM: https://petstore.swagger.io/v2/pet
+COMMON HEADERS
+-> Access-Control-Allow-Headers: Content-Type, api_key, Authorization
+-> Access-Control-Allow-Methods: GET, POST, DELETE, PUT
+-> Access-Control-Allow-Origin: *
+-> Connection: keep-alive
+-> Content-Type: application/json
+-> Date: Fri, 05 Sep 2025 19:06:41 GMT
+-> Server: Jetty(9.2.9.v20150224)
+-> Transfer-Encoding: chunked
+Update pet response status: 200 OK
+22:06:41.503 [Test worker @coroutine#75] INFO io.ktor.client.HttpClient -- REQUEST: https://petstore.swagger.io/v2/pet/9223372036854775807
+METHOD: HttpMethod(value=DELETE)
+COMMON HEADERS
+-> Accept: application/json
+-> Accept-Charset: UTF-8
+CONTENT HEADERS
+-> Content-Length: 0
+22:06:42.190 [Test worker @coroutine#75] INFO io.ktor.client.HttpClient -- RESPONSE: 200 OK
+METHOD: HttpMethod(value=DELETE)
+FROM: https://petstore.swagger.io/v2/pet/9223372036854775807
+COMMON HEADERS
+-> Access-Control-Allow-Headers: Content-Type, api_key, Authorization
+-> Access-Control-Allow-Methods: GET, POST, DELETE, PUT
+-> Access-Control-Allow-Origin: *
+-> Connection: keep-alive
+-> Content-Type: application/json
+-> Date: Fri, 05 Sep 2025 19:06:41 GMT
+-> Server: Jetty(9.2.9.v20150224)
+-> Transfer-Encoding: chunked
+Delete pet response status: 200 OK
+22:06:42.210 [Test worker @coroutine#89] INFO io.ktor.client.HttpClient -- REQUEST: https://petstore.swagger.io/v2/pet/9999999
+METHOD: HttpMethod(value=GET)
+COMMON HEADERS
+-> Accept: application/json
+-> Accept-Charset: UTF-8
+CONTENT HEADERS
+-> Content-Length: 0
+22:06:42.907 [Test worker @coroutine#89] INFO io.ktor.client.HttpClient -- RESPONSE: 200 OK
+METHOD: HttpMethod(value=GET)
+FROM: https://petstore.swagger.io/v2/pet/9999999
+COMMON HEADERS
+-> Access-Control-Allow-Headers: Content-Type, api_key, Authorization
+-> Access-Control-Allow-Methods: GET, POST, DELETE, PUT
+-> Access-Control-Allow-Origin: *
+-> Connection: keep-alive
+-> Content-Type: application/json
+-> Date: Fri, 05 Sep 2025 19:06:42 GMT
+-> Server: Jetty(9.2.9.v20150224)
+-> Transfer-Encoding: chunked
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
